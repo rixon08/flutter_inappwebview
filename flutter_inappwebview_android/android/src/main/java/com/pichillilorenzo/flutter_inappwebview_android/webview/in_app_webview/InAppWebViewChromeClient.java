@@ -44,6 +44,7 @@ import androidx.core.content.FileProvider;
 
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFileProvider;
 import com.pichillilorenzo.flutter_inappwebview_android.types.CreateWindowAction;
+import io.flutter.embedding.engine.plugins.activity.ActivityResultListener;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.ActivityResultListener;
 import com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserDelegate;
 import com.pichillilorenzo.flutter_inappwebview_android.InAppWebViewFlutterPlugin;
@@ -67,7 +68,7 @@ import java.util.Map;
 
 import static android.app.Activity.RESULT_OK;
 
-public class InAppWebViewChromeClient extends WebChromeClient implements ActivityResultListener {
+public class InAppWebViewChromeClient extends WebChromeClient implements ActivityResultListener, com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.ActivityResultListener {
 
   protected static final String LOG_TAG = "IABWebChromeClient";
   private InAppBrowserDelegate inAppBrowserDelegate;

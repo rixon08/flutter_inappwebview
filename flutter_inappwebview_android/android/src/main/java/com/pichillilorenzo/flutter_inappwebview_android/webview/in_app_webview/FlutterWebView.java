@@ -64,7 +64,7 @@ public class FlutterWebView implements PlatformWebView {
     }
 
     webView = new InAppWebView(context, plugin, id, windowId, customSettings, contextMenu, 
-            customSettings.useHybridComposition ? null : plugin.flutterView, userScripts);
+            null, userScripts);
     displayListenerProxy.onPostWebViewInitialization(displayManager);
 
     // set MATCH_PARENT layout params to the WebView, otherwise it won't take all the available space!
@@ -163,26 +163,26 @@ public class FlutterWebView implements PlatformWebView {
 
   @Override
   public void onInputConnectionLocked() {
-    if (webView != null && webView.inAppBrowserDelegate == null && !webView.customSettings.useHybridComposition)
+    if (webView != null && webView.inAppBrowserDelegate == null)
       webView.lockInputConnection();
   }
 
   @Override
   public void onInputConnectionUnlocked() {
-    if (webView != null && webView.inAppBrowserDelegate == null && !webView.customSettings.useHybridComposition)
+    if (webView != null && webView.inAppBrowserDelegate == null)
       webView.unlockInputConnection();
   }
 
   @Override
   public void onFlutterViewAttached(@NonNull View flutterView) {
-    if (webView != null && !webView.customSettings.useHybridComposition) {
+    if (webView != null) {
       webView.setContainerView(flutterView);
     }
   }
 
   @Override
   public void onFlutterViewDetached() {
-    if (webView != null && !webView.customSettings.useHybridComposition) {
+    if (webView != null) {
       webView.setContainerView(null);
     }
   }
